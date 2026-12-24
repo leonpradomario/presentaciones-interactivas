@@ -1,0 +1,19 @@
+/* Papel: sala iluminada, sustentación o clase. */
+:root {
+  color-scheme: light;
+  --fondo: #fbfcfe;
+  --fondo-2: #e9eef6;
+  --texto: #14213d;
+  --texto-2: #4c5b78;
+  --linea: #c6d0e0;
+  --acento: #c8232c;
+  --sobre-acento: #ffffff;
+  --acento-2: #1d5fa8;
+  --aviso: #a35200;
+  --titulo-fuente: "Bitter", Georgia, serif;
+  --titulo-peso: 750;
+  --titulo-ancho: 100%;
+  --titulo-espaciado: -0.018em;
+  --texto-fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --radio: 4px;
+}

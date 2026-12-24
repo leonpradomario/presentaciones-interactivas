@@ -1,0 +1,19 @@
+/* Pizarra: aula y taller, tono cercano. */
+:root {
+  color-scheme: dark;
+  --fondo: #17382f;
+  --fondo-2: #20493e;
+  --texto: #f6f4ea;
+  --texto-2: #b9cfc4;
+  --linea: #3a6557;
+  --acento: #ffd84d;
+  --sobre-acento: #2a2200;
+  --acento-2: #ff9d8a;
+  --aviso: #ffb35c;
+  --titulo-fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --titulo-peso: 700;
+  --titulo-ancho: 80%;
+  --titulo-espaciado: -0.005em;
+  --texto-fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --radio: 8px;
+}

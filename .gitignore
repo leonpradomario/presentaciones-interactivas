@@ -1,0 +1,20 @@
+# Tus presentaciones pueden tener información privada: no se suben por accidente.
+# Para publicar una, agrega aquí una línea como la de la demo.
+/presentaciones/*
+!/presentaciones/demo-ros2/
+
+# Comentarios del boceto y de la presentación
+notas.json
+notas.json.tmp*
+
+# Modelos propios que no quieras compartir
+/modelos/privado-*.js
+
+node_modules/
+.env*
+.DS_Store
+.vscode/
+.idea/
+
+# Marca interna de comentarios ya leídos
+.leido-*

@@ -1,0 +1,57 @@
+{
+  "titulo": "Un robot es una conversación",
+  "autor": "Mario Leon Prado",
+  "estilo": "noche",
+  "laminas": [
+    {
+      "id": "portada",
+      "tipo": "portada",
+      "titulo": "Un robot es una conversación",
+      "bajada": "ROS2 explicado con un robot de dos ruedas",
+      "modelo": "robot-diferencial",
+      "apoyo": "Hoy vamos a hablar de programas, no de metal."
+    },
+    {
+      "id": "idea",
+      "tipo": "texto",
+      "titulo": "Un robot no es un programa. Son muchos.",
+      "cuerpo": "En ROS2, cada programa se llama nodo: hace una sola cosa y le cuenta el resultado a los demás.",
+      "apoyo": "Si recuerdan una sola idea de hoy, que sea esta."
+    },
+    {
+      "id": "robot",
+      "tipo": "modelo3d",
+      "titulo": "Tócalo y mira qué lleva dentro",
+      "modelo": "robot-diferencial",
+      "recorrido": ["LiDAR", "Computadora", "Motorreductores"],
+      "apoyo": "Detrás de cada pieza hay un nodo. Recorre el LiDAR, la computadora y los motores."
+    },
+    {
+      "id": "recorrido",
+      "tipo": "pasos",
+      "titulo": "Del sensor a la rueda",
+      "pasos": [
+        { "titulo": "El LiDAR mide", "detalle": "Su nodo publica las distancias en el tópico /scan." },
+        { "titulo": "Un nodo decide", "detalle": "Está suscrito a /scan y calcula cómo moverse." },
+        { "titulo": "Publica en /cmd_vel", "detalle": "Envía un mensaje Twist: velocidad lineal y angular." },
+        { "titulo": "Las ruedas giran", "detalle": "El nodo de la base recibe la orden y la convierte en giro de cada rueda." }
+      ],
+      "apoyo": "Nadie necesita conocer al resto: basta con ponerse de acuerdo en el tópico y el tipo de mensaje."
+    },
+    {
+      "id": "votacion",
+      "tipo": "encuesta",
+      "pregunta": "¿Qué te gustaría que haga tu primer robot?",
+      "opciones": ["Seguir una línea", "Esquivar obstáculos", "Hacer un mapa", "Llevarme un café"],
+      "apoyo": "Da unos segundos para escanear el código y comenta la opción más votada."
+    },
+    {
+      "id": "cierre",
+      "tipo": "cierre",
+      "titulo": "Empieza hoy con dos nodos",
+      "bajada": "ROS2 desde cero, en español",
+      "enlace": "https://github.com/leonpradomario/ros2-desde-cero",
+      "apoyo": "El siguiente paso es concreto y gratuito: el QR lleva a las lecciones."
+    }
+  ]
+}

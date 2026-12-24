@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisa el boceto</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilos/fuentes.css">
+<link rel="stylesheet" href="estilos/papel.css">
+<link rel="stylesheet" href="css/boceto.css">
+</head>
+<body>
+<main id="pagina">
+  <p class="estado-pagina" id="aviso-carga">Cargando el boceto… Si no aparece nada, abre esta página desde el servidor: <code>node servidor.mjs</code></p>
+</main>
+
+<div class="barra" id="barra" hidden>
+  <div class="barra-interior">
+    <div class="barra-resumen">
+      <p id="resumen"></p>
+      <p id="guardado" role="status"></p>
+    </div>
+    <label class="barra-general">
+      <span>Nota general</span>
+      <textarea id="general" rows="2" maxlength="4000" placeholder="Algo que valga para toda la charla"></textarea>
+    </label>
+    <div class="barra-envio">
+      <button type="button" id="enviar" class="principal">Enviar comentarios</button>
+    </div>
+    <p id="listo" class="barra-listo" role="status" hidden>Listo. Vuelve al chat: tu agente ya puede leer tus comentarios.</p>
+  </div>
+</div>
+
+<script>
+  // Sin servidor los módulos no cargan: este aviso tiene que ir en un script clásico.
+  if (location.protocol === 'file:') {
+    document.getElementById('aviso-carga').textContent = 'Abriste el archivo directamente y así no se puede leer ni guardar. En la carpeta del proyecto ejecuta «node servidor.mjs» y entra por http://localhost.';
+  }
+</script>
+<script type="module" src="js/boceto.js"></script>
+</body>
+</html>

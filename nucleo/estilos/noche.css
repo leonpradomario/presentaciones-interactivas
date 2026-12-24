@@ -1,0 +1,19 @@
+/* Noche: sala a oscuras, proyector o pantalla grande. */
+:root {
+  color-scheme: dark;
+  --fondo: #0e1726;
+  --fondo-2: #17233a;
+  --texto: #f4f7fb;
+  --texto-2: #a9b7cc;
+  --linea: #2c3c58;
+  --acento: #74d93f;
+  --sobre-acento: #0b1408;
+  --acento-2: #a58bff;
+  --aviso: #ffa53d;
+  --titulo-fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --titulo-peso: 800;
+  --titulo-ancho: 118%;
+  --titulo-espaciado: -0.02em;
+  --texto-fuente: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --radio: 14px;
+}

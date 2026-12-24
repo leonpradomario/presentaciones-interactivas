@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presentación</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilos/fuentes.css">
+<link rel="stylesheet" href="css/presentacion.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script type="module" src="js/motor.js"></script>
+</head>
+<body>
+<main id="sala"><div id="escenario"></div></main>
+<nav id="control" aria-label="Navegación" hidden>
+  <button type="button" id="boton-notas" hidden>Notas</button>
+  <button type="button" id="anterior" aria-label="Anterior">←</button>
+  <span id="contador" aria-live="polite"></span>
+  <button type="button" id="siguiente" aria-label="Siguiente">→</button>
+</nav>
+<noscript>Esta presentación necesita JavaScript.</noscript>
+</body>
+</html>

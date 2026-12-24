@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tus presentaciones</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilos/fuentes.css">
+<link rel="stylesheet" href="estilos/papel.css">
+<link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+<main>
+  <h1>Tus presentaciones</h1>
+  <p id="estado" role="status">Cargando… Si no aparece nada, abre esta página desde el servidor: <code>node servidor.mjs</code></p>
+  <ul id="lista"></ul>
+</main>
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('estado').textContent = 'Abriste el archivo directamente. En la carpeta del proyecto ejecuta «node servidor.mjs» y entra por http://localhost.';
+  }
+</script>
+<script type="module" src="js/inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "titulo": "Un robot es una conversación",
+  "publico": "Estudiantes que nunca usaron ROS2",
+  "minutos": 6,
+  "idea": "Un robot es un grupo de programas pequeños que se hablan.",
+  "estilo": { "recomendado": "noche", "motivo": "Se presenta en un auditorio a oscuras y el modelo 3D necesita contraste." },
+  "fuentes": [
+    { "id": "humble", "titulo": "Documentación de ROS2 Humble: conceptos", "donde": "https://docs.ros.org/en/humble/Concepts.html", "fecha": "2026-12" },
+    { "id": "curso", "titulo": "ROS2 desde cero", "donde": "https://github.com/leonpradomario/ros2-desde-cero", "fecha": "2026-10" }
+  ],
+  "preguntas": ["¿El público ya programó en Python? Si es así, puedo agregar una lámina con código."],
+  "etapas": [
+    {
+      "id": "apertura",
+      "nombre": "Apertura",
+      "proposito": "Que la sala vea el robot antes de oír una definición.",
+      "laminas": [
+        {
+          "id": "portada",
+          "tipo": "portada",
+          "titulo": "Un robot es una conversación",
+          "mensaje": "Vamos a hablar de programas, no de metal.",
+          "contenido": ["ROS2 explicado con un robot de dos ruedas"],
+          "propuesta": "El robot gira despacio de fondo mientras entra la gente.",
+          "segundos": 30
+        },
+        {
+          "id": "idea",
+          "tipo": "texto",
+          "titulo": "Un robot no es un programa. Son muchos.",
+          "mensaje": "Cada programa hace una sola cosa y le cuenta el resultado a los demás.",
+          "contenido": ["En ROS2, cada programa se llama nodo"],
+          "propuesta": "Solo la frase, grande. Es la idea que debe quedar.",
+          "segundos": 40,
+          "fuentes": ["humble"]
+        }
+      ]
+    },
+    {
+      "id": "como-funciona",
+      "nombre": "Cómo funciona",
+      "proposito": "Unir cada pieza que se ve con el programa que la atiende.",
+      "laminas": [
+        {
+          "id": "robot",
+          "tipo": "modelo3d",
+          "titulo": "Tócalo y mira qué lleva dentro",
+          "mensaje": "Detrás de cada pieza hay un nodo.",
+          "contenido": ["LiDAR", "Computadora", "Motores"],
+          "propuesta": "El robot se desarma al tocarlo. Se recorren tres piezas y se vuelve a armar.",
+          "segundos": 90,
+          "fuentes": ["curso"]
+        },
+        {
+          "id": "recorrido",
+          "tipo": "pasos",
+          "titulo": "Del sensor a la rueda",
+          "mensaje": "El mensaje viaja por tópicos y nadie necesita conocer al resto.",
+          "contenido": ["El LiDAR mide", "Un nodo decide", "Publica en /cmd_vel", "Las ruedas giran"],
+          "propuesta": "Los cuatro pasos aparecen uno por uno, al ritmo de quien explica.",
+          "segundos": 60,
+          "fuentes": ["humble"]
+        }
+      ]
+    },
+    {
+      "id": "participacion",
+      "nombre": "Participación y cierre",
+      "proposito": "Que cada persona se imagine construyendo el suyo.",
+      "laminas": [
+        {
+          "id": "votacion",
+          "tipo": "encuesta",
+          "titulo": "¿Qué te gustaría que haga tu primer robot?",
+          "mensaje": "La sala elige, y el cierre parte de lo que salga más votado.",
+          "contenido": ["Seguir una línea", "Esquivar obstáculos", "Hacer un mapa", "Llevarme un café"],
+          "propuesta": "Un QR grande. Votan desde el celular y las barras suben en vivo.",
+          "segundos": 75
+        },
+        {
+          "id": "cierre",
+          "tipo": "cierre",
+          "titulo": "Empieza hoy con dos nodos",
+          "mensaje": "Hay un siguiente paso concreto y gratuito.",
+          "contenido": ["ROS2 desde cero, en español"],
+          "propuesta": "El QR lleva a las lecciones.",
+          "segundos": 25,
+          "fuentes": ["curso"],
+          "falta": "Una foto tuya con tu robot haría más cercano el cierre"
+        }
+      ]
+    }
+  ]
+}
