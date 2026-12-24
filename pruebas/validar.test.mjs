@@ -19,7 +19,7 @@ const escribir = (ruta, v) => {
 escribir('modelos/cubo.js', `import { Vector3 } from 'three';
 export const meta = { nombre: 'Cubo', descripcion: 'x' };
 export function crear({ THREE }) {
-  return { grupo: new THREE.Group(), piezas: [{ nombre: 'tapa', objeto: new THREE.Mesh(), desarmada: new Vector3().toArray() }], camara: {} };
+  return { grupo: new THREE.Group(), piezas: [{ nombre: 'tapa', objeto: new THREE.Mesh(), detalle: 'Tapa.', desarmada: new Vector3().toArray() }], camara: {} };
 }`);
 escribir('presentaciones/bien/medios/foto.png', 'x');
 
@@ -53,6 +53,26 @@ test('detecta cada problema', async () => {
     assert.match(todo, esperado);
   }
   assert.equal(avisos.length, 3, avisos.join('\n'));
+});
+
+test('cruza ids con el boceto, mide el tiempo y el modelo', async () => {
+  const lamina = (id, tipo, segundos) => ({ id, tipo, titulo: 't', mensaje: 'm', contenido: [], propuesta: 'p', segundos });
+  escribir('modelos/hundido.js', `export function crear({ THREE }) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(5, 1, 1)); const grupo = new THREE.Group(); grupo.add(m);
+    return { grupo, piezas: [{ nombre: 'bloque', objeto: m }], camara: {} };
+  }`);
+  escribir('presentaciones/cruce/boceto.json', {
+    titulo: 't', publico: 'p', minutos: 2, idea: 'i', estilo: { recomendado: 'noche', motivo: 'm' }, fuentes: [], preguntas: [],
+    etapas: [{ id: 'e', nombre: 'n', proposito: 'p', laminas: [lamina('uno', 'modelo3d', 80), lamina('dos', 'encuesta', 40)] }],
+  });
+  escribir('presentaciones/cruce/contenido.json', { titulo: 't', estilo: 'noche', laminas: [
+    { id: 'uno', tipo: 'modelo3d', titulo: 't', modelo: 'hundido' },
+    { id: 'tres', tipo: 'datos', titulo: 't', cifras: [{ valor: 34, unidad: 'm', etiqueta: 'e', origen: 'supuesto' }] },
+  ] });
+  const { errores, avisos } = await validar('cruce', { raiz });
+  assert.deepEqual(errores, []);
+  const todo = avisos.join('\n');
+  for (const esperado of [/faltan láminas del boceto \(dos\)/, /no están en el boceto \(tres\)/, /60 segundos/, /entre 60 % y 90 %/, /«desarmada»/, /apoyarse en 0/, /de radio/]) assert.match(todo, esperado);
 });
 
 test('contraste del estilo propio', async () => {

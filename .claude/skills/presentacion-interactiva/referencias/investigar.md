@@ -14,10 +14,10 @@ Si no tienes ninguna forma de buscar en internet, dilo y pide el material. No co
 ## Cómo hacerlo
 
 1. Escribe de 3 a 5 preguntas que la presentación debe responder. Investiga eso, no «el tema».
-2. Abre la página: el resumen del buscador no es una fuente.
+2. Abre la página: el resumen del buscador no es una fuente. Si es un PDF y tu lector devuelve símbolos sin sentido, descárgalo y conviértelo a texto con lo que tengas. Si no puedes leerlo, o la página no responde, busca otra fuente: no cites lo que no leíste.
 3. Una cifra que sostenga el argumento necesita la fuente original o dos fuentes independientes.
 4. Anota cada una en `fuentes` del boceto con título, dirección y fecha, y enlázala desde la lámina que la usa.
-5. Si lo que encuentras contradice la idea central del usuario, díselo antes de armar el boceto.
+5. Wikipedia sirve para orientarte. Para sostener una afirmación, usa la fuente que ella cita.
 6. No pongas datos personales ni información interna del usuario en las búsquedas.
 
 ## Imágenes

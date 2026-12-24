@@ -196,7 +196,7 @@ export function crearVisor({ nombre, modo, movimiento, escala, alCambiar = () =>
         base: p.objeto.position.clone(), giroBase: p.objeto.rotation.clone(),
         fuera: new THREE.Vector3(...p.desarmada),
         // «ancla» (opcional) fija dónde termina la línea de la etiqueta; si no, el centro de la pieza.
-        centro: p.ancla ? new THREE.Vector3(...p.ancla) : caja.getCenter(new THREE.Vector3()),
+        centro: p.ancla ? p.objeto.localToWorld(new THREE.Vector3(...p.ancla)) : caja.getCenter(new THREE.Vector3()),
       };
       if (interactivo) {
         datos.boton = el("button", "etiqueta", p.nombre);

@@ -44,18 +44,32 @@
 { "titulo": "Cómo decide un robot", "autor": "Tu nombre", "estilo": "noche", "laminas": [] }
 ```
 
-Toda lámina lleva `id` y `tipo`. Son opcionales `apoyo` (lo que dirá el presentador; no se proyecta) y `fuente` (pie de lámina).
+`autor` es opcional: aparece en la portada. Toda lámina lleva `id` y `tipo`. Son opcionales `apoyo` (lo que dirá el presentador; no se proyecta) y `fuente` (pie de lámina).
 
 | `tipo` | Para qué | Campos |
 |---|---|---|
 | `portada` | Abrir | `titulo`, `bajada`, `modelo` (opcional, gira de fondo) |
-| `texto` | Una afirmación que debe quedar | `titulo`, `cuerpo` (opcional) |
+| `texto` | Una afirmación que debe quedar | `titulo`, `cuerpo` (opcional: un texto, o una lista de dos, que sale en columnas) |
 | `pasos` | Un proceso que tiene orden de verdad | `titulo`, `pasos`: 2 a 5 de `{ "titulo", "detalle" }` |
-| `datos` | De 1 a 4 cifras | `titulo`, `cifras`: `{ "valor", "etiqueta", "origen": "dato" o "supuesto" }` |
+| `datos` | De 1 a 4 cifras | `titulo`, `cifras`: `{ "valor", "unidad" (opcional), "etiqueta", "origen": "dato" o "supuesto" }` |
 | `imagen` | Foto o video propio | `archivo`, `alt`, `titulo`, `encaje` (`cubrir` o `contener`), `credito` |
 | `modelo3d` | Mostrar cómo está hecho algo | `titulo`, `modelo`, `recorrido` (nombres de piezas, en orden) |
 | `encuesta` | Que la sala opine | `pregunta`, `opciones` (2 a 6) |
 | `cierre` | Terminar | `titulo`, `bajada`, `enlace` (se muestra también como QR) |
+
+Un `valor` numérico cuenta hacia arriba al aparecer: escribe `"valor": 34, "unidad": "m"`, no `"34 m"`.
+
+### Del boceto a la presentación
+
+El boceto describe; el contenido es lo que se proyecta. No todo pasa tal cual:
+
+| En el boceto | En la presentación |
+|---|---|
+| `titulo` | `titulo`, y en una encuesta, `pregunta` |
+| `contenido` | Según el tipo: `cuerpo`, `bajada`, `pasos`, `opciones`, `recorrido` o `cifras` |
+| `mensaje` | No se proyecta: es la base de `apoyo` |
+| `propuesta`, `segundos`, `falta` | No pasan |
+| `fuentes` | `fuente`, escrita para que se lea: «KSB, léxico de bombas» |
 
 ## Cuánto texto entra
 

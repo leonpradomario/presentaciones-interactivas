@@ -44,14 +44,32 @@ export async function resolve(e,c,n){
   return ganchos;
 }
 
-async function piezasDe(archivo) {
+/** Problemas de un modelo que se pueden medir sin mirarlo. */
+function medirModelo(THREE, { grupo, piezas }) {
+  const avisos = [];
+  for (const p of piezas) {
+    if (!Array.isArray(p.desarmada) || p.desarmada.length !== 3 || !p.desarmada.every(Number.isFinite)) avisos.push(`la pieza «${p.nombre}» necesita «desarmada» con tres números`);
+    if (!lleno(p.detalle)) avisos.push(`la pieza «${p.nombre}» no tiene «detalle»`);
+    else if (p.detalle.length > 90) avisos.push(`el detalle de «${p.nombre}» pasa de 90 caracteres`);
+  }
+  if (piezas.length > 12) avisos.push(`tiene ${piezas.length} piezas; con más de 10 las etiquetas se amontonan`);
+  const caja = new THREE.Box3().setFromObject(grupo);
+  if (caja.isEmpty()) return avisos;
+  const radio = Math.max(Math.abs(caja.min.x), Math.abs(caja.max.x), Math.abs(caja.min.z), Math.abs(caja.max.z));
+  if (Math.abs(caja.min.y) > 0.05) avisos.push(`su base está en y = ${caja.min.y.toFixed(2)} y tiene que apoyarse en 0`);
+  if (radio > 1.8 || caja.max.y > 2.6) avisos.push(`mide ${radio.toFixed(1)} de radio y ${caja.max.y.toFixed(1)} de alto; apunta a 1,5 y 2,2`);
+  return avisos;
+}
+
+async function cargarModelo(archivo) {
   if (!(await instalarResolvedor())) throw new Error('esta versión de Node no permite resolver «three»');
   const vendor = path.join(REPO, 'nucleo/vendor/three');
   const THREE = await import(pathToFileURL(path.join(vendor, 'three.module.js')).href);
   const { RoundedBoxGeometry } = await import(pathToFileURL(path.join(vendor, 'addons/geometries/RoundedBoxGeometry.js')).href);
   const modelo = await import(`${pathToFileURL(archivo).href}?m=${fs.statSync(archivo).mtimeMs}`);
   const colores = Object.fromEntries(['fondo', 'texto', 'acento', 'acento2', 'linea'].map((n) => [n, new THREE.Color(0x888888)]));
-  return modelo.crear({ THREE, RoundedBoxGeometry, colores }).piezas.map((p) => p.nombre);
+  const creado = modelo.crear({ THREE, RoundedBoxGeometry, colores });
+  return { piezas: creado.piezas.map((p) => p.nombre), avisos: medirModelo(THREE, creado) };
 }
 
 /* ---------- Contraste ---------- */
@@ -138,6 +156,7 @@ export async function validar(slug, { raiz = REPO } = {}) {
     if (typeof v === 'string' && v.length > maximo) aviso(`${donde}: ${v.length} caracteres; con más de ${maximo} no se lee desde el fondo.`);
   };
 
+  let idsBoceto = null;
   const boceto = leer('boceto.json');
   if (boceto) {
     const b = 'boceto.json';
@@ -146,12 +165,12 @@ export async function validar(slug, { raiz = REPO } = {}) {
     if (!esObjeto(boceto.estilo) || !['noche', 'papel', 'pizarra', 'propio'].includes(boceto.estilo.recomendado)) error(`${b}: estilo.recomendado tiene que ser noche, papel, pizarra o propio.`);
     else if (!lleno(boceto.estilo.motivo)) error(`${b}: falta estilo.motivo.`);
     const fuentes = new Set();
-    for (const f of lista(boceto.fuentes, `${b}: fuentes`)) {
+    for (const f of lista(boceto.fuentes ?? [], `${b}: fuentes`)) {
       if (!esObjeto(f)) { error(`${b}: cada fuente tiene que ser un objeto.`); continue; }
       idUnico(f.id, fuentes, `${b}: fuentes`);
       exigir(f, ['titulo', 'donde'], `${b}: fuente «${f.id}»`);
     }
-    for (const p of lista(boceto.preguntas, `${b}: preguntas`)) if (!lleno(p)) error(`${b}: cada pregunta tiene que ser un texto.`);
+    for (const p of lista(boceto.preguntas ?? [], `${b}: preguntas`)) if (!lleno(p)) error(`${b}: cada pregunta tiene que ser un texto.`);
     const etapas = new Set();
     const laminas = new Set();
     let segundos = 0;
@@ -169,6 +188,7 @@ export async function validar(slug, { raiz = REPO } = {}) {
           if (typeof c !== 'string') error(`${d}: cada línea de contenido tiene que ser texto.`);
           largo(c, 220, `${d}, contenido`);
         }
+        if (l.tipo === 'encuesta' && l.segundos < 60) aviso(`${d}: una encuesta necesita al menos 60 segundos.`);
         if (typeof l.segundos === 'number' && l.segundos > 0) segundos += l.segundos;
         else error(`${d}: «segundos» tiene que ser un número mayor que 0.`);
         for (const f of lista(l.fuentes ?? [], `${d}, fuentes`)) if (!fuentes.has(f)) error(`${d}: la fuente «${f}» no está en «fuentes».`);
@@ -176,15 +196,18 @@ export async function validar(slug, { raiz = REPO } = {}) {
         largo(l.titulo, 70, `${d}, título`);
       }
     }
-    if (boceto.minutos > 0 && segundos > 0 && Math.abs(segundos - boceto.minutos * 60) > boceto.minutos * 60 * 0.2) {
-      aviso(`${b}: las láminas suman ${Math.round(segundos / 6) / 10} min y el objetivo son ${boceto.minutos}.`);
+    const uso = segundos / (boceto.minutos * 60);
+    if (uso > 0.9 || uso < 0.6) {
+      aviso(`${b}: las láminas suman ${Math.round(segundos / 6) / 10} min de ${boceto.minutos}; apunta a entre 60 % y 90 %.`);
     }
+    idsBoceto = laminas;
   }
 
   const contenido = leer('contenido.json');
   if (contenido) {
     const c = 'contenido.json';
-    exigir(contenido, ['titulo', 'autor'], c);
+    exigir(contenido, ['titulo'], c);
+    if (contenido.autor !== undefined && typeof contenido.autor !== 'string') error(`${c}: «autor» tiene que ser texto.`);
     if (!['noche', 'papel', 'pizarra', 'propio'].includes(contenido.estilo)) error(`${c}: «estilo» tiene que ser noche, papel, pizarra o propio.`);
     if (contenido.estilo === 'propio' && !fs.existsSync(path.join(carpeta, 'estilo.css'))) error(`${c}: el estilo es «propio» pero falta estilo.css.`);
 
@@ -196,7 +219,11 @@ export async function validar(slug, { raiz = REPO } = {}) {
       if (!fs.existsSync(archivo)) return error(`${d}: no existe modelos/${l.modelo}.js.`);
       const recorrido = l.recorrido === undefined ? [] : lista(l.recorrido, `${d}, recorrido`);
       let piezas;
-      try { piezas = await piezasDe(archivo); } catch (e) {
+      try {
+        const modelo = await cargarModelo(archivo);
+        piezas = modelo.piezas;
+        for (const m of modelo.avisos) if (!avisos.includes(`modelos/${l.modelo}.js: ${m}.`)) aviso(`modelos/${l.modelo}.js: ${m}.`);
+      } catch (e) {
         if (e instanceof SyntaxError) return error(`modelos/${l.modelo}.js: error de sintaxis (${e.message}).`);
         return aviso(`${d}: no pude cargar modelos/${l.modelo}.js para comprobar sus piezas (${e.message}).`);
       }
@@ -250,6 +277,7 @@ export async function validar(slug, { raiz = REPO } = {}) {
           for (const f of lista(l.cifras, `${d}, cifras`, 1, 4)) {
             if (!esObjeto(f)) { error(`${d}: cada cifra tiene que ser un objeto.`); continue; }
             if (!(typeof f.valor === 'number' && Number.isFinite(f.valor)) && !lleno(f.valor)) error(`${d}: cada cifra necesita «valor».`);
+            if (f.unidad !== undefined && !lleno(f.unidad)) error(`${d}: «unidad» tiene que ser texto.`);
             if (!lleno(f.etiqueta)) error(`${d}: la cifra «${f.valor}» necesita «etiqueta».`);
             if (!['dato', 'supuesto'].includes(f.origen)) error(`${d}: la cifra «${f.valor}» necesita «origen»: "dato" o "supuesto".`);
           }
@@ -278,6 +306,15 @@ export async function validar(slug, { raiz = REPO } = {}) {
           error(`${d}: tipo «${l.tipo}» desconocido.`);
       }
     }
+  }
+
+  // Los comentarios del usuario están atados a los id: si cambian, se pierden.
+  if (idsBoceto && contenido) {
+    const ids = new Set((Array.isArray(contenido.laminas) ? contenido.laminas : []).map((l) => l?.id));
+    const faltan = [...idsBoceto].filter((i) => !ids.has(i));
+    const sobran = [...ids].filter((i) => typeof i === 'string' && !idsBoceto.has(i));
+    if (faltan.length) aviso(`contenido.json: faltan láminas del boceto (${faltan.join(', ')}).`);
+    if (sobran.length) aviso(`contenido.json: hay láminas que no están en el boceto (${sobran.join(', ')}).`);
   }
 
   const estilo = path.join(carpeta, 'estilo.css');

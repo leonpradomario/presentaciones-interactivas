@@ -44,4 +44,4 @@ const boceto = {
 
 fs.mkdirSync(path.join(carpeta, 'medios'), { recursive: true });
 fs.writeFileSync(path.join(carpeta, 'boceto.json'), `${JSON.stringify(boceto, null, 2)}\n`, { flag: 'wx' });
-console.log(`Listo: presentaciones/${slug}/\nRevisa el boceto en http://localhost:4321/boceto/${slug} (con node servidor.mjs abierto).`);
+console.log(`Listo: presentaciones/${slug}/\nCon el servidor abierto (node servidor.mjs), el boceto se ve en /boceto/${slug}.`);

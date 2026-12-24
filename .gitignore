@@ -7,8 +7,9 @@
 notas.json
 notas.json.tmp*
 
-# Modelos propios que no quieras compartir
-/modelos/privado-*.js
+# Los modelos que cree tu agente, por la misma razón
+/modelos/*
+!/modelos/robot-diferencial.js
 
 node_modules/
 .env*

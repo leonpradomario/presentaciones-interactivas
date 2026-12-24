@@ -61,7 +61,7 @@ La lámina muestra un código QR. La gente lo escanea, vota y las barras suben e
 
 - La presentación corre en tu computadora y funciona sin internet.
 - Desde la red solo se puede abrir la página de votación. Tu boceto, tus notas y tus láminas solo se ven en tu laptop.
-- Tus presentaciones quedan fuera de git, así que no se suben por accidente si haces un fork.
+- Tus presentaciones y sus modelos quedan fuera de git, así que no se suben por accidente si haces un fork.
 - Lo que le des a leer al agente sí lo procesa el servicio de IA que uses. Revisa sus condiciones antes de darle información confidencial.
 
 ## Qué hay en el repositorio
